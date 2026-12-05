@@ -42,7 +42,7 @@ XONLINETASK_HANDLE g_hLogonTask;
 // Name: main()
 // Desc: Entry point to the program.
 //-----------------------------------------------------------------------------
-VOID __cdecl main()
+int __cdecl main()
 {
     OutputDebugStringA( "SAMPLE: SimpleAuth: main\n" );
 
@@ -84,6 +84,7 @@ VOID __cdecl main()
     XOnlineCleanup();    
     OutputDebugStringA( "SAMPLE: SimpleAuth: exit\n" );
     BootToDash( XLD_LAUNCH_DASHBOARD_MAIN_MENU );
+    return 0;
 }
 
 

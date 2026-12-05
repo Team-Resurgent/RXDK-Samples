@@ -52,17 +52,18 @@ Marketplace g_Marketplace;
 // Name: main()
 // Desc: Entry point to the program.
 //-----------------------------------------------------------------------------
-VOID __cdecl main()
+int __cdecl main()
 {
     OutputDebugStringA( "SAMPLE: Marketplace: main\n" );
 
     if( FAILED( g_Marketplace.Create() ) )
     {
         OutputDebugStringA( "SAMPLE: Marketplace: FAILED at Create - exiting\n" );
-        return;
+        return 0;
     }
     OutputDebugStringA( "SAMPLE: Marketplace: render loop\n" );
     g_Marketplace.Run();
+    return 0;
 }
 
 

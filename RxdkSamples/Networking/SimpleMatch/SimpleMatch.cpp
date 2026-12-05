@@ -134,7 +134,7 @@ XONLINETASK_HANDLE hLogonTask;
 // This sample does not have a user-interface and does minimalistic error
 // handling.   
 //-----------------------------------------------------------------------------
-VOID __cdecl main()
+int __cdecl main()
 {
     OutputDebugStringA( "SAMPLE: SimpleMatch: main\n" );
 
@@ -273,6 +273,7 @@ VOID __cdecl main()
     XOnlineCleanup();
     
     BootToDash( XLD_LAUNCH_DASHBOARD_MAIN_MENU );
+    return 0;
 }
 
 

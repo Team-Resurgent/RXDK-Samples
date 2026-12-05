@@ -168,12 +168,13 @@ public:
 // Desc: Entry point to the program. Initializes everything, and goes into a
 //       message-processing loop. Idle time is used to render the scene.
 //-----------------------------------------------------------------------------
-void __cdecl main()
+int __cdecl main()
 {
     CXBoxSample xbApp;
     if( FAILED( xbApp.Create() ) )
-        return;
+        return 0;
     xbApp.Run();
+    return 0;
 }
 
 

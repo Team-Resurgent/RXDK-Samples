@@ -170,7 +170,7 @@ public:
 // Name: main()
 // Desc: Entry point to the program.
 //-----------------------------------------------------------------------------
-VOID __cdecl main()
+int __cdecl main()
 {
     // Record app start time
     g_dStartTime = GetTimeInSeconds();
@@ -191,8 +191,9 @@ VOID __cdecl main()
     xbApp.AllocateLevelMemory();
 
     if( FAILED( xbApp.Create() ) )
-        return;
+        return 0;
     xbApp.Run();
+    return 0;
 }
 
 

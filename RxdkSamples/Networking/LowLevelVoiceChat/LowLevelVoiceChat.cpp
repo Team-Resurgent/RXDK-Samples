@@ -51,13 +51,14 @@ const DWORD NUM_VOICEMASKS = sizeof( g_VoiceMasks ) / sizeof( g_VoiceMasks[0] );
 // Name: main()
 // Desc: Entry point to the program.
 //-----------------------------------------------------------------------------
-VOID __cdecl main()
+int __cdecl main()
 {
     CXBoxSample xbApp;
 
     if( FAILED( xbApp.Create() ) )
-        return;
+        return 0;
     xbApp.Run();
+    return 0;
 }
 
 

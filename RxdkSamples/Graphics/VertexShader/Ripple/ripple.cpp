@@ -78,12 +78,13 @@ public:
 // Name: main()
 // Desc: Entry point to the program.
 //-----------------------------------------------------------------------------
-VOID __cdecl main()
+int __cdecl main()
 {
     CXBoxSample d3dApp;
     if( FAILED( d3dApp.Create() ) )
-        return;
+        return 0;
     d3dApp.Run();
+    return 0;
 }
 
 

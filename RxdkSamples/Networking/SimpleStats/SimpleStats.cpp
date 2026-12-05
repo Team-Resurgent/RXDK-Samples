@@ -117,7 +117,7 @@ XONLINETASK_HANDLE hLogonTask;
 //-----------------------------------------------------------------------------
 // Name: main()
 // Desc: Entry point to the program.
-VOID __cdecl main()
+int __cdecl main()
 {
     OutputDebugStringA( "SAMPLE: SimpleStats: main\n" );
 
@@ -231,6 +231,7 @@ VOID __cdecl main()
     ::Sleep( 10000 ); // Wait for any debug output to finish
     OutputDebugStringA( "SAMPLE: SimpleStats: exit\n" );
     BootToDash( XLD_LAUNCH_DASHBOARD_MAIN_MENU );
+    return 0;
 }
 
 

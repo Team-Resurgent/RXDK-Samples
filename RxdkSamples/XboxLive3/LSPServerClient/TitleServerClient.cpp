@@ -147,7 +147,7 @@ TSADDR             g_TitleServerAddress; // TitleServer address
 // Name: main()
 // Desc: Entry point to the program.
 //-------------------------------------------------------------------------------------
-VOID __cdecl main()
+int __cdecl main()
 {
     OutputDebugStringA( "SAMPLE: LSPSERVERCLIENT: main\n" );
 
@@ -284,6 +284,7 @@ VOID __cdecl main()
     // reboots
     OutputDebugStringA( "SAMPLE: LSPSERVERCLIENT: exit\n" );
     BootToDash( XLD_LAUNCH_DASHBOARD_MAIN_MENU );
+    return 0;
 }
 
 

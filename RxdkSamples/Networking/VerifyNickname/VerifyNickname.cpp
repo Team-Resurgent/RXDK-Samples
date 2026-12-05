@@ -44,7 +44,7 @@ const WCHAR *g_strNickName = L"happy";
 // Name: main()
 // Desc: Entry point to the program.
 //-----------------------------------------------------------------------------
-VOID __cdecl main()
+int __cdecl main()
 {
     OutputDebugStringA( "SAMPLE: VerifyNickname: main\n" );
 
@@ -115,6 +115,7 @@ VOID __cdecl main()
     OutputDebugStringA( "SAMPLE: VerifyNickname: exit\n" );
 
     BootToDash( XLD_LAUNCH_DASHBOARD_MAIN_MENU );
+    return 0;
 }
 
 

@@ -3922,7 +3922,7 @@ CXBoxSample::~CXBoxSample()
 // Name: main()
 // Desc: Entry point to the program.
 //-------------------------------------------------------------------------------------
-VOID __cdecl main()
+int __cdecl main()
 {
     OutputDebugStringA( "SAMPLE: TEAMS: main\n" );
 
@@ -3931,9 +3931,10 @@ VOID __cdecl main()
     if( FAILED( xbApp.Create() ) )
     {
         OutputDebugStringA( "SAMPLE: TEAMS: FAILED at Create - exiting\n" );
-        return;
+        return 0;
     }
 
     OutputDebugStringA( "SAMPLE: TEAMS: render loop\n" );
     xbApp.Run();
+    return 0;
 }

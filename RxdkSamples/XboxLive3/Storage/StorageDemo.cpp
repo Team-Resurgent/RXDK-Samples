@@ -4647,7 +4647,7 @@ CXBoxSample::~CXBoxSample()
 // Name: main()
 // Desc: Entry point to the program.
 //-------------------------------------------------------------------------------------
-VOID __cdecl main()
+int __cdecl main()
 {
     OutputDebugStringA( "SAMPLE: STORAGE: main\n" );
 
@@ -4656,9 +4656,10 @@ VOID __cdecl main()
     if( FAILED( xbApp.Create() ) )
     {
         OutputDebugStringA( "SAMPLE: STORAGE: FAILED at Create() - exiting\n" );
-        return;
+        return 0;
     }
 
     OutputDebugStringA( "SAMPLE: STORAGE: render loop\n" );
     xbApp.Run();
+    return 0;
 }

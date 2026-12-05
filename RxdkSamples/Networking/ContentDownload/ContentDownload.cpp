@@ -67,13 +67,14 @@ const DWORD DOWNLOAD_UPDATE_TIME = 10; // Amount of time (in ms) we can spare
 // Name: main()
 // Desc: Entry point to the program.
 //-----------------------------------------------------------------------------
-VOID __cdecl main()
+int __cdecl main()
 {
     CXBoxSample xbApp;
     if( FAILED( xbApp.Create() ) )
-        return;
+        return 0;
  
     xbApp.Run();
+    return 0;
 }
 
 

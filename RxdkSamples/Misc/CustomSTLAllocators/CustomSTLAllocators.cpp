@@ -784,7 +784,7 @@ void TestPoolAlloc()
 // Name: main()
 // Desc: Test the various allocators
 //-----------------------------------------------------------------------------
-void __cdecl main()
+int __cdecl main()
 {
     OutputDebugStringA( "SAMPLE: CustomSTLAllocators: main\n" );
 
@@ -802,4 +802,5 @@ void __cdecl main()
 
     OutputDebugStringA( "SAMPLE: CustomSTLAllocators: exit\n" );
     for(;;);
+    return 0;
 }

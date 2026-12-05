@@ -48,12 +48,13 @@ TechCertGame g_xbApp;  // the global application
 // Desc: Entry point to the program. Initializes everything, and goes into a
 //       message-processing loop. Idle time is used to render the scene.
 //-----------------------------------------------------------------------------
-VOID __cdecl main()
+int __cdecl main()
 {
     if( FAILED( g_xbApp.Create() ) )
-        return;
+        return 0;
 
     g_xbApp.Run();
+    return 0;
 }
 
 

@@ -309,14 +309,15 @@ const UINT KEYBOARD_MAX = sizeof( g_aKeyboardInfo ) / sizeof( g_aKeyboardInfo[0]
 // Desc: Entry point to the program. Initializes everything, and goes into a
 //       message-processing loop. Idle time is used to render the scene.
 //-----------------------------------------------------------------------------
-VOID __cdecl main()
+int __cdecl main()
 {
     CXBVirtualKeyboard xbApp;
 
     if( FAILED( xbApp.Create() ) )
-        return;
+        return 0;
 
     xbApp.Run();
+    return 0;
 }
 
 

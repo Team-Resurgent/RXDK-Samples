@@ -3386,7 +3386,7 @@ HRESULT CXBoxSample::Initialize()
 // Name: main()
 // Desc: Entry point to the program.
 //-------------------------------------------------------------------------------------
-VOID __cdecl main()
+int __cdecl main()
 {
     OutputDebugStringA( "SAMPLE: ELO: main\n" );
 
@@ -3395,9 +3395,10 @@ VOID __cdecl main()
     if( FAILED( xbApp.Create() ) )
     {
         OutputDebugStringA( "SAMPLE: ELO: FAILED at Create - exiting\n" );
-        return;
+        return 0;
     }
 
     OutputDebugStringA( "SAMPLE: ELO: render loop\n" );
     xbApp.Run();
+    return 0;
 }

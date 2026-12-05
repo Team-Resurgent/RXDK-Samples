@@ -88,7 +88,7 @@ VOID Render()
 // Name: main()
 // Desc: The application's entry point
 //-----------------------------------------------------------------------------
-void __cdecl main()
+int __cdecl main()
 {
     OutputDebugStringA( "SAMPLE: CreateDevice: main\n" );
 
@@ -96,7 +96,7 @@ void __cdecl main()
     if( FAILED( InitD3D() ) )
     {
         OutputDebugStringA( "SAMPLE: CreateDevice: FAILED at InitD3D() - exiting\n" );
-        return;
+        return 0;
     }
 
     OutputDebugStringA( "SAMPLE: CreateDevice: render loop\n" );
@@ -108,6 +108,7 @@ void __cdecl main()
         // Present the backbuffer contents to the display
         g_pd3dDevice->Present( NULL, NULL, NULL, NULL );
     }
+    return 0;
 }
 
 

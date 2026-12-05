@@ -185,7 +185,7 @@ VOID Render()
 // Name: main()
 // Desc: The application's entry point
 //-----------------------------------------------------------------------------
-void __cdecl main()
+int __cdecl main()
 {
     OutputDebugStringA( "SAMPLE: VertexShaders: main\n" );
 
@@ -193,7 +193,7 @@ void __cdecl main()
     if( FAILED( InitD3D() ) )
     {
         OutputDebugStringA( "SAMPLE: VertexShaders: FAILED at InitD3D() - exiting\n" );
-        return;
+        return 0;
     }
 
     // Enter render loop
@@ -206,6 +206,7 @@ void __cdecl main()
         // Render
         Render();
     }
+    return 0;
 }
 
 

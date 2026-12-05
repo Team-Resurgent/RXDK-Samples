@@ -38,7 +38,7 @@ XONLINETASK_HANDLE g_hLogonTask = NULL;
 // Name: main()
 // Desc: Entry point to the program.
 //-----------------------------------------------------------------------------
-VOID __cdecl main()
+int __cdecl main()
 {
     // Initialize Input Devices this is required for account enumeration on 
     // Memory Units
@@ -72,6 +72,7 @@ VOID __cdecl main()
     
     XOnlineCleanup();    
     BootToDash( XLD_LAUNCH_DASHBOARD_MAIN_MENU );
+    return 0;
 }
 
 

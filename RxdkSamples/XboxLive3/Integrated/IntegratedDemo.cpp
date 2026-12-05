@@ -9243,16 +9243,17 @@ static CXBoxSample g_xbApp;
 // Name: main()
 // Desc: Entry point to the program.
 //-------------------------------------------------------------------------------------
-VOID __cdecl main()
+int __cdecl main()
 {
     OutputDebugStringA( "SAMPLE: INTEGRATED: main\n" );
 
     if( FAILED( g_xbApp.Create() ) )
     {
         OutputDebugStringA( "SAMPLE: INTEGRATED: FAILED at Create - exiting\n" );
-        return;
+        return 0;
     }
 
     OutputDebugStringA( "SAMPLE: INTEGRATED: render loop\n" );
     g_xbApp.Run();
+    return 0;
 }

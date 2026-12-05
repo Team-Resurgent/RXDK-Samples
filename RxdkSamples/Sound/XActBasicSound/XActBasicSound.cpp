@@ -28,7 +28,7 @@
 // Name: main()
 // Desc: Entry point to the program.
 //-----------------------------------------------------------------------------
-HRESULT __cdecl main()
+int __cdecl main()
 {
     OutputDebugStringA( "SAMPLE: XActBasicSound: main\n" );
 

@@ -342,7 +342,7 @@ VOID Render()
 // Name: main()
 // Desc: The application's entry point
 //-----------------------------------------------------------------------------
-void __cdecl main()
+int __cdecl main()
 {
     OutputDebugStringA( "SAMPLE: Textures: main\n" );
 
@@ -350,14 +350,14 @@ void __cdecl main()
     if( FAILED( InitD3D() ) )
     {
         OutputDebugStringA( "SAMPLE: Textures: FAILED at InitD3D() - exiting\n" );
-        return;
+        return 0;
     }
 
     // Create the scene geometry
     if( FAILED( InitGeometry() ) )
     {
         OutputDebugStringA( "SAMPLE: Textures: FAILED at InitGeometry() - exiting\n" );
-        return;
+        return 0;
     }
 
     // Enter render loop
@@ -366,6 +366,7 @@ void __cdecl main()
     {
         Render();
     }
+    return 0;
 }
 
 
