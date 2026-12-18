@@ -8,10 +8,10 @@
 #ifndef TECHCERTGAME_POLYHEDRON_H
 #define TECHCERTGAME_POLYHEDRON_H
 #include "common.h"
-// RXDK: was #include "XMath.h". No such file shipped with the sample -- and because
-// the include is quoted, it did not fail: it fell through to the include path and
-// found zig's MinGW <XMath.h>, which drags in ymath.h -> yvals.h -> crtdefs.h ->
-// corecrt.h -> _mingw.h and dies with "Only Win32 target is supported!".
+// RXDK: was #include "XMath.h". No such file shipped with the sample: the quoted
+// include fell through to the include path, which under the old Zig toolchain found
+// a MinGW <XMath.h> that failed to compile, and under today's self-contained RXDK
+// build (no host Windows headers) finds nothing at all.
 // Math3d.h is this sample's math header and defines everything used below
 // (Vector3, Matrix3, Quaternion, Transformation); XMath.h was evidently an earlier
 // name for it -- polyhedron.h is the only file that ever referenced it.
