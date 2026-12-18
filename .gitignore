@@ -20,10 +20,6 @@ project.lock.json
 *.nuget.props
 *.nuget.targets
 
-# ---- Zig ----
-.zig-cache/
-zig-out/
-
 # ---- Generated / intermediate artifacts ----
 *.xbe
 *.iso
