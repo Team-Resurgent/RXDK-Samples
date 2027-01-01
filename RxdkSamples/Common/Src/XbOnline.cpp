@@ -362,7 +362,7 @@ VOID XBOnline_RenderOnlineNotificationIcon( CXBFont* pOnlineIconsFont,
                                             FLOAT fLeft, FLOAT fTop, 
                                             ONLINEICON Icon )
 {
-    WCHAR strIcon[2] = { Icon, 0 };
+    WCHAR strIcon[2] = { static_cast<WCHAR>(Icon), 0 };
     pOnlineIconsFont->DrawText( fLeft, fTop, 0xffffffff, strIcon );
 }
 

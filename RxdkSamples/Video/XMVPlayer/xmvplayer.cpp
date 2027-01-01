@@ -634,7 +634,7 @@ BOOL CXBoxSample::PlayVideoFrame()
     else
     {
         // Setup the source and destination rectangles.
-        RECT srcRect = { 0, 0, m_player.GetWidth(), m_player.GetHeight() };
+        RECT srcRect = { 0, 0, static_cast<LONG>(m_player.GetWidth()), static_cast<LONG>(m_player.GetHeight()) };
         RECT dstRect = g_partialScreenRect;
         if ( m_bFullScreen )
             dstRect = g_fullScreenRect;

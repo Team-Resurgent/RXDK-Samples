@@ -3766,7 +3766,7 @@ VOID CXBoxSample::UpdateStateSettingsEdit( Event event )
 
     switch ( m_dwProgressActivity )
     {
-    case PROGRESS_ACTIVITY_NONE:
+    case static_cast<DWORD>(PROGRESS_ACTIVITY_NONE):
         // no activity currently running worth polling its progress
         break;
 

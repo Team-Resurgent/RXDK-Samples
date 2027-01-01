@@ -689,9 +689,9 @@ HRESULT CXBoxSample::FilterCopy( LPDIRECT3DTEXTURE8 pTextureDst,
     pTextureDst->GetLevelDesc( 0, &descDst );
 
     // Setup rectangles if not specified on input
-    RECT rectSrc = { 0, 0, descSrc.Width, descSrc.Height };
+    RECT rectSrc = { 0, 0, static_cast<LONG>(descSrc.Width), static_cast<LONG>(descSrc.Height) };
     if( pRectSrc == NULL ) pRectSrc = &rectSrc;
-    RECT rectDst = { 0, 0, descDst.Width, descDst.Height };
+    RECT rectDst = { 0, 0, static_cast<LONG>(descDst.Width), static_cast<LONG>(descDst.Height) };
     if( pRectDst == NULL )
     {
         // If the destination rectangle is not specified,
@@ -946,9 +946,9 @@ HRESULT CXBoxSample::ExtractHot( LPDIRECT3DTEXTURE8 pTextureDst,
     pTextureDst->GetLevelDesc( 0, &descDst );
 
     // Setup rectangles if not specified on input
-    RECT rectSrc = { 0, 0, descSrc.Width, descSrc.Height };
+    RECT rectSrc = { 0, 0, static_cast<LONG>(descSrc.Width), static_cast<LONG>(descSrc.Height) };
     if( pRectSrc == NULL ) pRectSrc = &rectSrc;
-    RECT rectDst = { 0, 0, descDst.Width, descDst.Height };
+    RECT rectDst = { 0, 0, static_cast<LONG>(descDst.Width), static_cast<LONG>(descDst.Height) };
     if( pRectDst == NULL )
     {
         // If the destination rectangle is not specified,
@@ -1110,11 +1110,11 @@ HRESULT CXBoxSample::Accumulate( LPDIRECT3DTEXTURE8 pTextureDst,
     pTextureDst->GetLevelDesc( 0, &descDst );
 
     // Setup rectangles if not specified on input
-    RECT rectSrc1 = { 0, 0, descSrc1.Width, descSrc1.Height };
+    RECT rectSrc1 = { 0, 0, static_cast<LONG>(descSrc1.Width), static_cast<LONG>(descSrc1.Height) };
     if( pRectSrc1 == NULL ) pRectSrc1 = &rectSrc1;
-    RECT rectSrc2 = { 0, 0, descSrc2.Width, descSrc2.Height };
+    RECT rectSrc2 = { 0, 0, static_cast<LONG>(descSrc2.Width), static_cast<LONG>(descSrc2.Height) };
     if( pRectSrc2 == NULL ) pRectSrc2 = &rectSrc2;
-    RECT rectDst = { 0, 0, descDst.Width, descDst.Height };
+    RECT rectDst = { 0, 0, static_cast<LONG>(descDst.Width), static_cast<LONG>(descDst.Height) };
     if( pRectDst == NULL )
     {
         // If the destination rectangle is not specified,

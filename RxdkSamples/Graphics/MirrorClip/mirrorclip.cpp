@@ -179,7 +179,8 @@ HRESULT CXBoxSample::FrameMove()
     D3DXVECTOR3 vUp( 0.0f, 0.0f, 1.0f );
 
     // Rotate eye around z axis.
-    D3DXMatrixRotationAxis( &matRotate, &D3DXVECTOR3(0.0f,0.0f,1.0f), 
+    D3DXVECTOR3 vAxisZ( 0.0f, 0.0f, 1.0f );
+    D3DXMatrixRotationAxis( &matRotate, &vAxisZ, 
                                         m_DefaultGamepad.fX1*m_fElapsedTime );
     D3DXVec3TransformCoord( &m_vEye, &m_vEye, &matRotate );
 

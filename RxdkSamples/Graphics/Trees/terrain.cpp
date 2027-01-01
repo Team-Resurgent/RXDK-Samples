@@ -61,7 +61,7 @@ HRESULT    Grid::Initialize(UINT width, UINT height, UINT cbVertexSize)
 HRESULT Grid::FillIndexBuffer(LPDIRECT3DINDEXBUFFER8 pIB, const RECT *pRect, UINT *pnTri )
 {
     assert(pIB);
-    RECT rectFull = {0, 0, m_width, m_height};
+    RECT rectFull = {0, 0, static_cast<LONG>(m_width), static_cast<LONG>(m_height)};
     RECT rect;
     if (!pRect)
         rect = rectFull;

@@ -702,7 +702,8 @@ VOID CBumpyObject::CreateBasisMatrices()
 
         for( j=i+1; j < m_dwNumVertices; j++ )
         {
-            FLOAT dist = D3DXVec3LengthSq( &(pVertices[i].p - pVertices[j].p) );
+            D3DXVECTOR3 vDelta = pVertices[i].p - pVertices[j].p;
+            FLOAT dist = D3DXVec3LengthSq( &vDelta );
 
             if( dist < 1.0e-8f )
             {
@@ -719,7 +720,8 @@ VOID CBumpyObject::CreateBasisMatrices()
 
         for( j=i; j < m_dwNumVertices; j++ )
         {
-            FLOAT dist = D3DXVec3LengthSq( &(pVertices[i].p - pVertices[j].p) );
+            D3DXVECTOR3 vDelta = pVertices[i].p - pVertices[j].p;
+            FLOAT dist = D3DXVec3LengthSq( &vDelta );
 
             if( dist < 1.0e-8f )
             {
@@ -888,7 +890,8 @@ VOID CBumpyObject::ProcessVertices( D3DXVECTOR3* pDirLightDir,
     // Transform directional light direction into object space
     matInvWorld._41 = matInvWorld._42 = matInvWorld._43 = 0;
     D3DXVECTOR3 vDirLightWorldDir;
-    D3DXVec3TransformCoord( &vDirLightWorldDir, &(-(*pDirLightDir)), &matInvWorld );
+    D3DXVECTOR3 vToLight = -(*pDirLightDir);
+    D3DXVec3TransformCoord( &vDirLightWorldDir, &vToLight, &matInvWorld );
     D3DXVec3Normalize( &vDirLightWorldDir, &vDirLightWorldDir );
 
     // If we are using a vertex shader, we simply pass variables to

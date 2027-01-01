@@ -698,7 +698,7 @@ VOID CZSprite::TileDepthBuffer( BOOL bValue )
 
         D3DTILE ZSpriteDepthBufferTile = 
         {
-            D3DTILE_FLAGS_ZBUFFER | ( desc.Format == D3DFMT_LIN_D24S8 ? D3DTILE_FLAGS_Z32BITS : D3DTILE_FLAGS_Z16BITS),
+            static_cast<DWORD>( D3DTILE_FLAGS_ZBUFFER | ( desc.Format == D3DFMT_LIN_D24S8 ? D3DTILE_FLAGS_Z32BITS : D3DTILE_FLAGS_Z16BITS) ),
             (VOID*)( 0x80000000 | m_pZSpriteDepthBufferSurface->Data ),
             desc.Width*desc.Height*4,
             desc.Width*XGBytesPerPixelFromFormat(desc.Format)

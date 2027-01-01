@@ -77,7 +77,9 @@ static HRESULT BuildShadowMesh( DWORD            dwNumFaces,    // Number of fac
     
         // Compute face plane.
         D3DXVECTOR3 vNormal;
-        D3DXVec3Cross( &vNormal, &(vert2-vert1), &(vert1-vert0) );
+        D3DXVECTOR3 vEdge1 = vert2 - vert1;
+        D3DXVECTOR3 vEdge0 = vert1 - vert0;
+        D3DXVec3Cross( &vNormal, &vEdge1, &vEdge0 );
         D3DXVec3Normalize( &vNormal, &vNormal );
         D3DXPlaneFromPointNormal( &pFaces[face].Plane, &vert0, &vNormal );
 

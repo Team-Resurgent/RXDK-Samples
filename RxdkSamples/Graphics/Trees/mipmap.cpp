@@ -722,7 +722,7 @@ HRESULT Decimate(LPDIRECT3DSURFACE8 pSurfaceDst,
         // Copy result from scratch texture to destination surface
         LPDIRECT3DSURFACE8 pSurfaceScratchX = NULL;
         pTextureScratchX->GetSurfaceLevel(0, &pSurfaceScratchX);
-        RECT rect = { 0, 0, width, height };
+        RECT rect = { 0, 0, static_cast<LONG>(width), static_cast<LONG>(height) };
         POINT point = { 0, 0 };
         hr = CopyRects(pSurfaceScratchX, &rect, 1, pSurfaceDst, &point);
         pSurfaceScratchX->Release();
