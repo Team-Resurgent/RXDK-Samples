@@ -1,6 +1,6 @@
 <!--
   Regenerates the per-configuration RXDK manifests for every sample by invoking the
-  RxdkGenerateManifest target (provided by the installed "Xbox" MSBuild platform) once
+  RxdkGenerateManifest target (provided by the installed RXDK MSBuild application type) once
   per project, per configuration. The two single-config JSONs land in each project's
   gitignored out\ folder; combine-manifests.py then merges them into the committed
   multi-config rxdk.project.json. Driven by Generate-Manifests.ps1.
@@ -14,11 +14,11 @@
   <Target Name="GenAll">
     <Message Importance="high" Text="Generating Debug manifests for @(Proj->Count()) projects..." />
     <MSBuild Projects="@(Proj)" Targets="RxdkGenerateManifest"
-             Properties="Configuration=Debug;Platform=Xbox;RxdkManifestFile=%(Proj.RootDir)%(Proj.Directory)out\rxdk.Debug.json"
+             Properties="Configuration=Debug;Platform=Xbox.x86;RxdkManifestFile=%(Proj.RootDir)%(Proj.Directory)out\rxdk.Debug.json"
              ContinueOnError="true" />
     <Message Importance="high" Text="Generating Release manifests..." />
     <MSBuild Projects="@(Proj)" Targets="RxdkGenerateManifest"
-             Properties="Configuration=Release;Platform=Xbox;RxdkManifestFile=%(Proj.RootDir)%(Proj.Directory)out\rxdk.Release.json"
+             Properties="Configuration=Release;Platform=Xbox.x86;RxdkManifestFile=%(Proj.RootDir)%(Proj.Directory)out\rxdk.Release.json"
              ContinueOnError="true" />
   </Target>
 </Project>

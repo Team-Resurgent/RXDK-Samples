@@ -5,32 +5,33 @@
 .DESCRIPTION
     The .vcxproj is the authoritative Windows project file; the committed rxdk.project.json is
     derived from it (and is what RXDK-VSCode loads on non-Windows). This script keeps the two in
-    sync: it runs the RxdkGenerateManifest MSBuild target (from the installed "Xbox" platform) for
+    sync: it runs the RxdkGenerateManifest MSBuild target (from the installed RXDK application
+    type) for
     Debug and Release across all samples, then merges each pair into the committed multi-config
     manifest. Run it after editing any sample .vcxproj.
 
-    Requires MSBuild (Visual Studio or Build Tools with the C++ workload), the RXDK "Xbox" platform
+    Requires MSBuild (Visual Studio or Build Tools with the C++ workload), the RXDK application type
     installed into VCTargetsPath, and Python 3 (for the deterministic combine step).
 
 .PARAMETER Check
     Don't leave changes: regenerate, then fail (exit 1) if any committed rxdk.project.json differs
     from what was regenerated. Used by CI to catch a .vcxproj edit that forgot to refresh manifests.
 
-.PARAMETER Vs20xxRepo
-    Path to a RXDK-VS20XX checkout. When given and the Xbox platform isn't already in VCTargetsPath,
-    its VcPlatform\Platforms\Xbox payload is copied in first (writing under Program Files needs an
-    elevated/admin shell -- CI runners already are). Locally, install the platform from Visual Studio
-    (RXDK: Install Xbox Platform) instead of passing this.
+.PARAMETER ToolsRepo
+    Path to a RXDK-Tools checkout. When given and the installed RXDK application type can't generate
+    manifests, its MSBuild task is built (needs the .NET SDK) and the application type is copied into
+    VCTargetsPath (writing under Program Files needs an elevated/admin shell -- CI runners already
+    are). Locally, install it from Visual Studio (RXDK: Install Xbox Platform) instead of passing this.
 
 .EXAMPLE
     pwsh scripts\Generate-Manifests.ps1
 .EXAMPLE
-    pwsh scripts\Generate-Manifests.ps1 -Check -Vs20xxRepo ..\RXDK-VS20XX
+    pwsh scripts\Generate-Manifests.ps1 -Check -ToolsRepo ..\RXDK-Tools
 #>
 [CmdletBinding()]
 param(
     [switch]$Check,
-    [string]$Vs20xxRepo
+    [string]$ToolsRepo
 )
 
 $ErrorActionPreference = 'Stop'
@@ -63,8 +64,8 @@ function Get-Python {
     Die "Python 3 not found (needed for the manifest combine step)."
 }
 
-# --- Find each VS install's VCTargetsPath\Platforms\Xbox (dirs that ship x64) ----
-function Get-XboxPlatformDests {
+# --- Find each VS install's RXDK application type (dirs that ship x64) ----------
+function Get-AppTypeDests {
     $dests = @()
     $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
     if (-not (Test-Path $vswhere)) { return $dests }
@@ -76,34 +77,39 @@ function Get-XboxPlatformDests {
         if (-not (Test-Path $vcRoot)) { continue }
         foreach ($vc in Get-ChildItem -Directory -Path $vcRoot -Filter 'v1*') {
             if (Test-Path (Join-Path $vc.FullName 'Platforms\x64')) {
-                $dests += (Join-Path $vc.FullName 'Platforms\Xbox')
+                $dests += (Join-Path $vc.FullName 'Application Type\RXDK')
             }
         }
     }
     return $dests
 }
 
-function Test-XboxPlatformInstalled {
-    foreach ($d in Get-XboxPlatformDests) {
-        if (Test-Path (Join-Path $d 'Platform.props')) { return $true }
+function Test-AppTypeInstalled {
+    foreach ($d in Get-AppTypeDests) {
+        $targets = Join-Path $d 'Current\Rxdk.MsBuild.targets'
+        if ((Test-Path $targets) -and (Select-String -Quiet -SimpleMatch 'RxdkGenerateManifest' -Path $targets)) { return $true }
     }
     return $false
 }
 
-function Install-XboxPlatform($vs20xx) {
-    $src = Join-Path $vs20xx 'RxdkVs.Package\VcPlatform\Platforms\Xbox'
-    if (-not (Test-Path (Join-Path $src 'Platform.props'))) {
-        Die "Xbox platform payload not found under '$vs20xx' (expected RxdkVs.Package\VcPlatform\Platforms\Xbox)."
+function Install-AppType($tools) {
+    $project = Join-Path $tools 'src\Rxdk.MsBuild'
+    if (-not (Test-Path (Join-Path $project 'Rxdk.MsBuild.csproj'))) {
+        Die "RXDK MSBuild project not found under '$tools' (expected src\Rxdk.MsBuild)."
     }
-    $dests = Get-XboxPlatformDests
-    if ($dests.Count -eq 0) { Die "No Visual Studio C++ targets found to install the Xbox platform into." }
+    # Building also copies the task DLL next to the props and targets.
+    Info "Building the RXDK MSBuild task..."
+    & dotnet build (Join-Path $project 'Rxdk.MsBuild.csproj') -c Release -nologo -v:q
+    if ($LASTEXITCODE -ne 0) { Die "Building Rxdk.MsBuild failed (exit $LASTEXITCODE)." }
+    $dests = Get-AppTypeDests
+    if ($dests.Count -eq 0) { Die "No Visual Studio C++ targets found to install the RXDK application type into." }
     foreach ($d in $dests) {
-        Info "Installing Xbox platform -> $d"
+        Info "Installing RXDK application type -> $d"
         New-Item -ItemType Directory -Force -Path $d | Out-Null
-        robocopy $src $d /E /NFL /NDL /NJH /NJS /R:1 /W:1 | Out-Null
+        robocopy (Join-Path $project 'RXDK') $d /E /NFL /NDL /NJH /NJS /R:1 /W:1 | Out-Null
+        # robocopy exit codes 0-7 are success; anything >=8 is a real failure.
+        if ($LASTEXITCODE -ge 8) { Die "robocopy failed installing the RXDK application type (exit $LASTEXITCODE)." }
     }
-    # robocopy exit codes 0-7 are success; anything >=8 is a real failure.
-    if ($LASTEXITCODE -ge 8) { Die "robocopy failed installing the Xbox platform (exit $LASTEXITCODE)." }
     $global:LASTEXITCODE = 0
 }
 
@@ -111,11 +117,11 @@ function Install-XboxPlatform($vs20xx) {
 $msbuild = Get-MSBuild
 $python  = Get-Python
 
-if (-not (Test-XboxPlatformInstalled)) {
-    if ($Vs20xxRepo) {
-        Install-XboxPlatform $Vs20xxRepo
+if (-not (Test-AppTypeInstalled)) {
+    if ($ToolsRepo) {
+        Install-AppType $ToolsRepo
     } else {
-        Die "The RXDK 'Xbox' MSBuild platform isn't installed. Install it from Visual Studio (RXDK: Install Xbox Platform), or pass -Vs20xxRepo <path-to-RXDK-VS20XX>."
+        Die "The installed RXDK application type is missing or too old. Install it from Visual Studio (RXDK: Install Xbox Platform), or pass -ToolsRepo <path-to-RXDK-Tools>."
     }
 }
 

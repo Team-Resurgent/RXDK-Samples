@@ -71,7 +71,7 @@ for vcx in glob.glob(os.path.join(ROOT, "**", "*.vcxproj"), recursive=True):
         if (cfg, plat) not in configs:
             configs.append((cfg, plat))
     if not configs:
-        configs = [("Debug", "Xbox"), ("Release", "Xbox")]
+        configs = [("Debug", "Xbox.x86"), ("Release", "Xbox.x86")]
     sln = build_sln(os.path.basename(vcx), proj_name, guid, configs)
     dest = os.path.join(os.path.dirname(vcx), proj_name + ".sln")
     with open(dest, "w", encoding="utf-8", newline="") as f:

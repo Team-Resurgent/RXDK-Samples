@@ -70,7 +70,7 @@ print("wrote %d rxdk.project.json ; skipped %d" % (made, len(skipped)))
 for s in skipped[:10]:
     print("  skipped (no per-config JSON):", s)
 
-# Fail loudly if nothing was produced -- almost always means the Xbox platform (and its
+# Fail loudly if nothing was produced -- almost always means the RXDK application type (and its
 # RxdkGenerateManifest target) isn't installed, so the MSBuild step emitted nothing.
 if made == 0:
     sys.exit("ERROR: no manifests were combined -- did the MSBuild generate step run?")

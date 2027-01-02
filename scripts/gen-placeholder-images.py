@@ -10,8 +10,8 @@ both XPR0 (.xbx). Most ported samples shipped neither. This produces them:
                       -> re-encode), so the existing art is reused.
   * both already      -> left as-is.
 
-Then it sets RxdkTitleImage / RxdkDefaultSaveImage in each .vcxproj (both Debug|Xbox and
-Release|Xbox). After running, regenerate manifests + solutions (scripts/Generate-Manifests.ps1).
+Then it sets RxdkTitleImage / RxdkDefaultSaveImage in each .vcxproj (both Debug|Xbox.x86 and
+Release|Xbox.x86). After running, regenerate manifests + solutions (scripts/Generate-Manifests.ps1).
 
 Needs: Pillow, and the RXDK Bundler (bundler.exe) to encode PNG/TGA -> XPR0 DXT1. The shared icon
 comes from RXDK-VS20XX's extension icon by default. Paths are overridable:
@@ -115,7 +115,7 @@ def find_img(d, kind):
 
 
 CFG_BLOCK = re.compile(
-    r"(<PropertyGroup Condition=\"'\$\(Configuration\)\|\$\(Platform\)'=='(?:Debug|Release)\|Xbox'\">)(.*?)(</PropertyGroup>)",
+    r"(<PropertyGroup Condition=\"'\$\(Configuration\)\|\$\(Platform\)'=='(?:Debug|Release)\|Xbox\.x86'\">)(.*?)(</PropertyGroup>)",
     re.S)
 STRIP = re.compile(r"[ \t]*<Rxdk(?:TitleImage|DefaultSaveImage)>[^<]*</Rxdk(?:TitleImage|DefaultSaveImage)>\r?\n")
 
