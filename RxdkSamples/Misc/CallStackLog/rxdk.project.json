@@ -103,7 +103,7 @@
       "forceCopy": false,
       "imageBuild": {
         "stackSize": 65536,
-        "debug": true,
+        "debug": false,
         "noLogo": true,
         "noLibWarn": true,
         "limitMemory": false,

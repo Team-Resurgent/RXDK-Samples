@@ -16,7 +16,7 @@ the VSIX project.)
 
 * **Samples root** — point it at a folder (e.g. `XDKSamples`); it lists every
   `*.vcxproj` under it and shows whether each has a built ISO (`out\XISO\*.iso`).
-* **Build** / **Build All** — runs `msbuild <vcxproj> /p:Configuration=<cfg>;Platform=Xbox`
+* **Build** / **Build All** — runs `msbuild <vcxproj> /p:Configuration=<cfg>;Platform=Xbox.x86`
   (the `Rxdk.Xbox.targets` generate the manifest and produce the ISO). MSBuild is
   found via `vswhere`.
 * **xemu** — clears the console pane, then runs

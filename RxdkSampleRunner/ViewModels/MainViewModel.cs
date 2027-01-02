@@ -304,7 +304,7 @@ public sealed class MainViewModel : ObservableObject
         s.State = BuildState.Building;
         s.IsBusy = true;
         Append($"=== Building {s.Name} ===");
-        var args = new[] { s.VcxprojPath, $"/p:Configuration={_settings.Configuration};Platform=Xbox", "/nologo", "/v:minimal" };
+        var args = new[] { s.VcxprojPath, $"/p:Configuration={_settings.Configuration};Platform=Xbox.x86", "/nologo", "/v:minimal" };
         var exit = await ProcessRunner.RunAsync(msbuild, args, s.Directory, Append, ct);
         s.IsBusy = false;
         Dispatcher.UIThread.Post(() => s.Rescan());

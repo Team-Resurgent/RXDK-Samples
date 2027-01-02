@@ -1,20 +1,20 @@
-
+﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.0.0.0
-MinimumVisualStudioVersion = 10.0.0.0
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CubeMap", "CubeMap.vcxproj", "{111190D4-4B58-456C-857C-5DB1A9D239A1}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
-		Debug|Xbox = Debug|Xbox
-		Release|Xbox = Release|Xbox
+		Debug|Xbox.x86 = Debug|Xbox.x86
+		Release|Xbox.x86 = Release|Xbox.x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{111190D4-4B58-456C-857C-5DB1A9D239A1}.Debug|Xbox.ActiveCfg = Debug|Xbox
-		{111190D4-4B58-456C-857C-5DB1A9D239A1}.Debug|Xbox.Build.0 = Debug|Xbox
-		{111190D4-4B58-456C-857C-5DB1A9D239A1}.Release|Xbox.ActiveCfg = Release|Xbox
-		{111190D4-4B58-456C-857C-5DB1A9D239A1}.Release|Xbox.Build.0 = Release|Xbox
+		{111190D4-4B58-456C-857C-5DB1A9D239A1}.Debug|Xbox.x86.ActiveCfg = Debug|Xbox.x86
+		{111190D4-4B58-456C-857C-5DB1A9D239A1}.Debug|Xbox.x86.Build.0 = Debug|Xbox.x86
+		{111190D4-4B58-456C-857C-5DB1A9D239A1}.Release|Xbox.x86.ActiveCfg = Release|Xbox.x86
+		{111190D4-4B58-456C-857C-5DB1A9D239A1}.Release|Xbox.x86.Build.0 = Release|Xbox.x86
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

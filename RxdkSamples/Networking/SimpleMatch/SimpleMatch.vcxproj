@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
-    <ProjectConfiguration Include="Debug|Xbox">
+    <ProjectConfiguration Include="Debug|Xbox.x86">
       <Configuration>Debug</Configuration>
-      <Platform>Xbox</Platform>
+      <Platform>Xbox.x86</Platform>
     </ProjectConfiguration>
-    <ProjectConfiguration Include="Release|Xbox">
+    <ProjectConfiguration Include="Release|Xbox.x86">
       <Configuration>Release</Configuration>
-      <Platform>Xbox</Platform>
+      <Platform>Xbox.x86</Platform>
     </ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup Label="Globals">
@@ -22,12 +22,12 @@
     <ProjectName>SimpleMatch</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox'" Label="Configuration">
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox.x86'" Label="Configuration">
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>RXDK</PlatformToolset>
     <ConfigurationType>Application</ConfigurationType>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Xbox'" Label="Configuration">
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Xbox.x86'" Label="Configuration">
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>RXDK</PlatformToolset>
     <ConfigurationType>Application</ConfigurationType>
@@ -37,13 +37,13 @@
   <ImportGroup Label="Shared" />
   <ImportGroup Label="PropertySheets" />
   <PropertyGroup Label="UserMacros" />
-  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox'">
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox.x86'">
     <Link>
       <AdditionalOptions>%(Link.AdditionalOptions) -Wl,--whole-archive -llibcompatd -Wl,--no-whole-archive</AdditionalOptions>
       <LibraryDependencies>libxbdmd;libxapid;libd3d8d;libd3dx8d;libxgraphicsd;libdsoundd;libkerneld;libxonlined;libxnetod;libcd;libcppd</LibraryDependencies>
     </Link>
   </ItemDefinitionGroup>
-  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Xbox'">
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Xbox.x86'">
     <Link>
       <AdditionalOptions>%(Link.AdditionalOptions) -Wl,--whole-archive -llibcompat -Wl,--no-whole-archive</AdditionalOptions>
       <LibraryDependencies>libxapi;libd3d8;libd3dx8;libxgraphics;libdsound;libkernel;libxonline;libxneto;libc;libcpp</LibraryDependencies>

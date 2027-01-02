@@ -1,20 +1,20 @@
-
+﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.0.0.0
-MinimumVisualStudioVersion = 10.0.0.0
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Trees", "Trees.vcxproj", "{D8F754DF-C514-4941-BE03-511E8C58D2C9}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
-		Debug|Xbox = Debug|Xbox
-		Release|Xbox = Release|Xbox
+		Debug|Xbox.x86 = Debug|Xbox.x86
+		Release|Xbox.x86 = Release|Xbox.x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{D8F754DF-C514-4941-BE03-511E8C58D2C9}.Debug|Xbox.ActiveCfg = Debug|Xbox
-		{D8F754DF-C514-4941-BE03-511E8C58D2C9}.Debug|Xbox.Build.0 = Debug|Xbox
-		{D8F754DF-C514-4941-BE03-511E8C58D2C9}.Release|Xbox.ActiveCfg = Release|Xbox
-		{D8F754DF-C514-4941-BE03-511E8C58D2C9}.Release|Xbox.Build.0 = Release|Xbox
+		{D8F754DF-C514-4941-BE03-511E8C58D2C9}.Debug|Xbox.x86.ActiveCfg = Debug|Xbox.x86
+		{D8F754DF-C514-4941-BE03-511E8C58D2C9}.Debug|Xbox.x86.Build.0 = Debug|Xbox.x86
+		{D8F754DF-C514-4941-BE03-511E8C58D2C9}.Release|Xbox.x86.ActiveCfg = Release|Xbox.x86
+		{D8F754DF-C514-4941-BE03-511E8C58D2C9}.Release|Xbox.x86.Build.0 = Release|Xbox.x86
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

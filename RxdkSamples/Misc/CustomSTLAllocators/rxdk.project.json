@@ -28,7 +28,6 @@
         "XBOX_SAMPLE"
       ],
       "cppStandard": "c++17",
-      "exceptions": true,
       "createIso": true,
       "forceCopy": false,
       "imageBuild": {
@@ -73,12 +72,11 @@
         "XBOX_SAMPLE"
       ],
       "cppStandard": "c++17",
-      "exceptions": true,
       "createIso": true,
       "forceCopy": false,
       "imageBuild": {
         "stackSize": 65536,
-        "debug": true,
+        "debug": false,
         "noLogo": true,
         "noLibWarn": true,
         "limitMemory": false,
